@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Locker — 静态扫描绕过与 SCSI 直通扇区读写研究">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0910"/>
+      <stop offset="52%" stop-color="#17101C"/>
+      <stop offset="100%" stop-color="#100C16"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="16%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.24"/>
+      <stop offset="58%" stop-color="#F43F5E" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="68%" r="46%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.20"/>
+      <stop offset="62%" stop-color="#D97706" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#F43F5E" stop-opacity="0.9"/>
+      <stop offset="56%" stop-color="#FB7185" stop-opacity="0.9"/>
+      <stop offset="82%" stop-color="#F59E0B" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="70%" stop-color="#FFE4E6"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="emblem-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="55%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#4C1D30" fill-opacity="0.5"/>
+    </pattern>
+    <clipPath id="frame-clip">
+      <rect x="0.5" y="0.5" width="1199" height="319" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#glow1)"/>
+    <rect width="1200" height="320" fill="url(#glow2)"/>
+
+    <!-- Right-side code & protocol panel (x=896..1168) -->
+    <rect x="884" y="48" width="288" height="224" rx="12" fill="#130D19" fill-opacity="0.72" stroke="#3F1D2E" stroke-width="1"/>
+    <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11.5">
+      <text x="898" y="74" fill="#FB7185" font-weight="600">// src/main.cpp · SCSI Direct</text>
+      <text x="898" y="98" fill="#94A3B8">LI_FN(CreateFileW)(</text>
+      <text x="912" y="118" fill="#FCD34D">XorStrW(L"\\.\PhysicalDrive0")</text>
+      <text x="898" y="138" fill="#94A3B8">);</text>
+      <line x1="898" y1="152" x2="1158" y2="152" stroke="#331A29" stroke-width="1"/>
+      <text x="898" y="174" fill="#FDA4AF">IOCTL_SCSI_PASS_THROUGH_DIRECT</text>
+      <text x="898" y="196" fill="#CBD5E1">CDB16:<tspan x="948" fill="#FBBF24">0x88</tspan><tspan fill="#CBD5E1"> RD / </tspan><tspan fill="#F43F5E">0x8A</tspan><tspan fill="#CBD5E1"> WR</tspan></text>
+      <text x="898" y="218" fill="#94A3B8">MBR[0x1BE..0x1CD] -&gt; 16B Entry</text>
+      <text x="898" y="242" fill="#64748B">PRNG:<tspan x="942">LCG(a=48271, m=2^31-1)</tspan></text>
+      <text x="898" y="260" fill="#64748B">CRT:<tspan x="942">Static /MT · xmake+vcpkg</tspan></text>
+    </g>
+    <line x1="868" y1="48" x2="868" y2="272" stroke="#2D1A28" stroke-width="1"/>
+
+    <!-- Top & bottom accent hairlines -->
+    <rect x="0" y="0" width="1200" height="2" fill="url(#accent-line)"/>
+    <rect x="0" y="318" width="1200" height="2" fill="url(#accent-line)" opacity="0.5"/>
+
+    <!-- Bespoke Emblem: Sector Lock + XOR Bit Diamond (centered at 130, 160) -->
+    <g transform="translate(130, 160)">
+      <!-- Outer sector ring -->
+      <circle cx="0" cy="0" r="64" fill="#1A0F1D" fill-opacity="0.7" stroke="#3F1D2E" stroke-width="1.2"/>
+      <path d="M -45.3 -45.3 A 64 64 0 0 1 45.3 -45.3" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 55.4 32 A 64 64 0 0 1 -55.4 32" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.8"/>
+
+      <!-- Padlock shackle -->
+      <path d="M -20 -8 V -24 A 20 20 0 0 1 20 -24 V -8" fill="none" stroke="url(#emblem-stroke)" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Padlock body (chamfered octagonal cipher block) -->
+      <polygon points="-28,-8 28,-8 34,-2 34,30 28,36 -28,36 -34,30 -34,-2" fill="#231222" stroke="url(#emblem-stroke)" stroke-width="2.4"/>
+
+      <!-- XOR symbol inside lock core (circle + cross) -->
+      <circle cx="0" cy="14" r="12" fill="#F43F5E" fill-opacity="0.16" stroke="#FDA4AF" stroke-width="1.8"/>
+      <line x1="-12" y1="14" x2="12" y2="14" stroke="#FDE68A" stroke-width="1.8"/>
+      <line x1="0" y1="2" x2="0" y2="26" stroke="#FDE68A" stroke-width="1.8"/>
+
+      <!-- Corner sector highlight nodes -->
+      <circle cx="-45.3" cy="-45.3" r="3.2" fill="#FB7185"/>
+      <circle cx="45.3" cy="-45.3" r="3.2" fill="#FBBF24"/>
+      <circle cx="0" cy="64" r="3" fill="#F43F5E"/>
+    </g>
+
+    <!-- Main Typography (x=232..845) -->
+    <g transform="translate(232, 8)">
+      <text x="0" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#FB7185">STATIC EVASION RESEARCH · WINDOWS C++</text>
+      <text x="0" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="58" font-weight="800" letter-spacing="1.2" fill="url(#wordmark)">Locker</text>
+      <text x="0" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16.5" font-weight="400" fill="#CBD5E1">静态扫描绕过与 SCSI 直通扇区读写研究</text>
+
+      <!-- Capability pills -->
+      <g transform="translate(0, 224)" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+        <rect x="0" y="0" width="90" height="28" rx="6" fill="#2A111D" stroke="#F43F5E" stroke-opacity="0.55"/>
+        <text x="45" y="14" text-anchor="middle" dominant-baseline="central" fill="#FDA4AF">XorStrW</text>
+
+        <rect x="102" y="0" width="138" height="28" rx="6" fill="#261812" stroke="#F59E0B" stroke-opacity="0.55"/>
+        <text x="171" y="14" text-anchor="middle" dominant-baseline="central" fill="#FCD34D">lazy-importer</text>
+
+        <rect x="252" y="0" width="172" height="28" rx="6" fill="#1E1324" stroke="#E879F9" stroke-opacity="0.45"/>
+        <text x="338" y="14" text-anchor="middle" dominant-baseline="central" fill="#F0ABFC">SCSI Pass-Through</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="none" stroke="#3F1D2E" stroke-width="1.2"/>
+</svg>
